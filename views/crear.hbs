@@ -1,0 +1,19 @@
+<h1>Crear producto</h1>
+{{#if errores}}
+    <ul>
+    {{#each errores}}
+        <li>{{this.msg}}</li>
+    {{/each}}
+    </ul>
+{{/if}}
+<form action="/productos/crear" method="post" enctype="multipart/form-data">
+    <label>Nombre</label><br/>
+    <input name="nombre" value="{{data.nombre}}"/><br/>
+    <label>Precio</label><br/>
+    <input name="precio" value="{{data.precio}}"/><br/>
+    <label>Descripción</label><br/>
+    <textarea name="descripcion">{{data.descripcion}}</textarea><br/>
+    <label>Imagen (max 2MB)</label><br/>
+    <input type="file" name="imagen"/><br/><br/>
+    <button type="submit">Crear</button>
+</form>

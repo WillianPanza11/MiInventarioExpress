@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>MiInventarioExpress</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/productos">Productos</a> |
+            <a href="/chat">Chat</a> |
+            {{#if user}}
+                <span>Hola, {{user.username}}</span> |
+                <a href="/logout">Salir</a>
+            {{else}}
+                <a href="/login">Login</a>
+            {{/if}}
+        </nav>
+        <hr/>
+    </header>
+    <main>
+        {{{body}}}
+    </main>
+</body>
+</html>

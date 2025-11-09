@@ -1,0 +1,13 @@
+<h1>Lista de productos</h1>
+<a href="/productos/crear">Crear nuevo</a>
+<ul>
+{{#each productos}}
+    <li style="margin:10px 0;">
+        {{#if this.imagen}}<img src="/uploads/{{this.imagen}}" width="80" alt="img"/>{{/if}}
+        <strong>{{this.nombre}}</strong> - ${{this.precio}} <br/>
+        {{this.descripcion}} <br/>
+        <a href="/productos/editar/{{this._id}}">Editar</a> |
+        <a href="/productos/eliminar/{{this._id}}">Eliminar</a>
+    </li>
+{{/each}}
+</ul>

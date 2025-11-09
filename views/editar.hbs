@@ -1,0 +1,13 @@
+<h1>Editar producto</h1>
+<form action="/productos/editar/{{producto._id}}" method="post" enctype="multipart/form-data">
+    <label>Nombre</label><br/>
+    <input name="nombre" value="{{producto.nombre}}"/><br/>
+    <label>Precio</label><br/>
+    <input name="precio" value="{{producto.precio}}"/><br/>
+    <label>Descripción</label><br/>
+    <textarea name="descripcion">{{producto.descripcion}}</textarea><br/>
+    {{#if producto.imagen}}<img src="/uploads/{{producto.imagen}}" width="120"/><br/>{{/if}}
+    <label>Cambiar imagen</label><br/>
+    <input type="file" name="imagen"/><br/><br/>
+    <button type="submit">Guardar</button>
+</form>

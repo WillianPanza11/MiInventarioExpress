@@ -1,0 +1,22 @@
+<h1>Chat en tiempo real</h1>
+<p>Usuario: {{user.username}}</p>
+<ul id="mensajes"></ul>
+<input id="msg" autocomplete="off"/>
+<button id="btn">Enviar</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+    document.getElementById("btn").onclick = function(){
+        const txt = document.getElementById("msg").value;
+        if (!txt) return;
+        socket.emit("mensaje", "{{user.username}}: " + txt);
+        document.getElementById("msg").value = "";
+    };
+
+    socket.on("mensaje", (msg)=> {
+        const li = document.createElement("li");
+        li.textContent = msg;
+        document.getElementById("mensajes").appendChild(li);
+    });
+</script>
